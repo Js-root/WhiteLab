@@ -1,0 +1,6 @@
+{
+  "name": "WhiteLab",
+  "description": "Infinite, high-performance visual collaboration canvas for teams to design, map, and iterate in real time.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
