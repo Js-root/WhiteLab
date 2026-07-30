@@ -1,0 +1,35 @@
+{
+  "name": "whitelab",
+  "version": "1.0.0",
+  "description": "Real-Time Collaborative Whiteboard Platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w client\" \"npm run dev -w server\"",
+    "build": "npm run build -w client && npm run build -w server",
+    "test": "npm test -w client && npm test -w server",
+    "lint": "npm run lint -w client && npm run lint -w server",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
+    "clean": "npm run clean -w client && npm run clean -w server",
+    "start": "npm start -w server"
+  },
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.0.0",
+    "prettier": "^3.0.0"
+  },
+  "keywords": [
+    "whiteboard",
+    "collaboration",
+    "real-time",
+    "drawing",
+    "socket.io",
+    "react",
+    "nodejs"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}

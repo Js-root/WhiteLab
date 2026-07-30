@@ -1,0 +1,49 @@
+# Multi-stage Dockerfile for development
+
+# ============================================
+# Stage 1: Base Node image
+# ============================================
+FROM node:18-alpine AS base
+WORKDIR /app
+ENV NODE_ENV=development
+RUN apk add --no-cache python3 make g++
+
+# ============================================
+# Stage 2: Frontend Development
+# ============================================
+FROM base AS frontend
+WORKDIR /app/client
+COPY client/package*.json ./
+RUN npm install
+COPY client/ .
+EXPOSE 5173
+CMD ["npm", "run", "dev"]
+
+# ============================================
+# Stage 3: Backend Development
+# ============================================
+FROM base AS backend
+WORKDIR /app/server
+COPY server/package*.json ./
+RUN npm install
+COPY server/ .
+EXPOSE 3000 3001
+CMD ["npm", "run", "dev"]
+
+# ============================================
+# Stage 4: Development with all services
+# ============================================
+FROM base AS development
+WORKDIR /app
+
+# Copy all projects
+COPY client ./client
+COPY server ./server
+COPY shared ./shared
+COPY package*.json ./
+
+# Install dependencies for all workspaces
+RUN npm install
+
+EXPOSE 3000 3001 5173
+CMD ["npm", "run", "dev"]
